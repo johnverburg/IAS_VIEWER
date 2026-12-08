@@ -81,9 +81,16 @@ namespace Stack42.IasViewer.App
         public static ReleaseInfo Latest()
         {
             Rel r;
-            using (var resp = (HttpWebResponse)Request(Api).GetResponse())
-            using (var s = resp.GetResponseStream())
-                r = (Rel)new DataContractJsonSerializer(typeof(Rel)).ReadObject(s);
+            try
+            {
+                using (var resp = (HttpWebResponse)Request(Api).GetResponse())
+                using (var s = resp.GetResponseStream())
+                    r = (Rel)new DataContractJsonSerializer(typeof(Rel)).ReadObject(s);
+            }
+            catch (WebException ex) when ((ex.Response as HttpWebResponse)?.StatusCode == HttpStatusCode.NotFound)
+            {
+                return null;   // no release published yet
+            }
             if (r == null || r.Draft || r.Prerelease || string.IsNullOrEmpty(r.Tag)) return null;
             if (!Version.TryParse(r.Tag.TrimStart('v', 'V'), out var v)) return null;
             var info = new ReleaseInfo { Version = new Version(v.Major, v.Minor, Math.Max(0, v.Build)), Tag = r.Tag, Notes = r.Body ?? "", Url = r.Url };
