@@ -1,0 +1,45 @@
+name: Publish release
+
+# Publishes the files in release/ (already built and committed) as a GitHub Release.
+# Start it from the Actions tab: Publish release → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (without v), e.g. 1.0.0"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check files and checksums
+        working-directory: release
+        run: |
+          ls -la
+          sha256sum -c SHA256SUMS.txt
+          ls stack42-IASViewer-Setup-${{ inputs.version }}.exe stack42-IASViewer-${{ inputs.version }}-x64.msi
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          stack42 IAS Viewer — viewer for NPS / IAS RADIUS logs (`IN*.log`) on Windows Server 2012 – 2025.
+
+          **Downloads**
+          - `stack42-IASViewer-Setup-<version>.exe` — installer (silent: `/S`)
+          - `stack42-IASViewer-<version>-x64.msi` / `-x86.msi` — MSI for GPO / Intune / SCCM
+          - `stack42-IASViewer-<version>-portable.zip` — run without installing
+          - `SHA256SUMS.txt` — checksums (also used by the in-app updater)
+
+          Needs .NET Framework 4.5+ (built into every supported Windows Server version).
+          NOTES
+          gh release create "v${{ inputs.version }}" release/* \
+            --target "${{ github.sha }}" \
+            --title "stack42 IAS Viewer ${{ inputs.version }}" \
+            --notes-file notes.md
