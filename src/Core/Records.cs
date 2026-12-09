@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace Stack42.IasViewer.Core
+namespace JohnnyBravo.IasViewer.Core
 {
     public enum LogFormat { Unknown, Dts, Odbc, Ias }
 

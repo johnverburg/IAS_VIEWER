@@ -4,9 +4,9 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
-using Stack42.IasViewer.Core;
+using JohnnyBravo.IasViewer.Core;
 
-namespace Stack42.IasViewer.App
+namespace JohnnyBravo.IasViewer.App
 {
     public static class AppLog
     {
@@ -15,13 +15,13 @@ namespace Stack42.IasViewer.App
 
         public static void Init()
         {
-            foreach (var cand in new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "stack42IASViewer", "logs"),
-                                         Path.Combine(Path.GetTempPath(), "stack42IASViewer") })
+            foreach (var cand in new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "JohnnyBravoIASViewer", "logs"),
+                                         Path.Combine(Path.GetTempPath(), "JohnnyBravoIASViewer") })
             {
                 try
                 {
                     Directory.CreateDirectory(cand);
-                    File = Path.Combine(cand, "stack42-iasviewer-" + DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".log");
+                    File = Path.Combine(cand, "johnnybravo-iasviewer-" + DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".log");
                     return;
                 }
                 catch { }
@@ -48,11 +48,14 @@ namespace Stack42.IasViewer.App
             string exeDir = AppDomain.CurrentDomain.BaseDirectory;
             bool portable = System.IO.File.Exists(Path.Combine(exeDir, "portable.txt"));
             Path_ = portable ? Path.Combine(exeDir, "settings.ini")
-                             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "stack42IASViewer", "settings.ini");
+                             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "JohnnyBravoIASViewer", "settings.ini");
             try
             {
-                if (!System.IO.File.Exists(Path_)) return s;
-                foreach (var l in System.IO.File.ReadAllLines(Path_))
+                string read = Path_;
+                if (!portable && !System.IO.File.Exists(read))   // settings of 1.0.0 (stack42 name)
+                    read = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "stack42IASViewer", "settings.ini");
+                if (!System.IO.File.Exists(read)) return s;
+                foreach (var l in System.IO.File.ReadAllLines(read))
                 {
                     int i = l.IndexOf('='); if (i < 0) continue;
                     string k = l.Substring(0, i).Trim(), v = l.Substring(i + 1).Trim();

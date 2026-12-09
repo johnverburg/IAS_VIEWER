@@ -1,4 +1,4 @@
-# App icon: the stack42 accent (#ffc629) as a rounded tile with log lines and a key dot.
+# App icon: the Johnny Bravo accent (#ffc629) as a rounded tile with log lines and a key dot.
 from PIL import Image, ImageDraw
 def tile(s):
     im = Image.new("RGBA", (s, s), (0, 0, 0, 0))

@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace Stack42.IasViewer.App
+namespace JohnnyBravo.IasViewer.App
 {
     public class ThemedControl : Control
     {

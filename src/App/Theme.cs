@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace Stack42.IasViewer.App
+namespace JohnnyBravo.IasViewer.App
 {
     /// <summary>Colours of the LAN Scanner: one accent ("de kuif", #ffc629), light and dark.</summary>
     public sealed class Palette

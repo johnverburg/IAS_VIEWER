@@ -10,10 +10,10 @@ using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Security.Cryptography;
 using System.Text;
-using Stack42.IasViewer.Core;
+using JohnnyBravo.IasViewer.Core;
 using Microsoft.Win32;
 
-namespace Stack42.IasViewer.App
+namespace JohnnyBravo.IasViewer.App
 {
     public sealed class ReleaseInfo
     {
@@ -64,7 +64,7 @@ namespace Stack42.IasViewer.App
         {
             Tls();
             var r = (HttpWebRequest)WebRequest.Create(url);
-            r.UserAgent = "stack42-IASViewer/" + Current;
+            r.UserAgent = "JohnnyBravo-IASViewer/" + Current;
             r.Accept = "application/vnd.github+json, application/octet-stream, */*";
             r.Timeout = 20000; r.ReadWriteTimeout = 60000;
             r.AllowAutoRedirect = true;
@@ -109,10 +109,10 @@ namespace Stack42.IasViewer.App
             if (!programFiles) return InstallKind.Portable;
             try
             {
-                // the MSI writes HKLM\Software\stack42IASViewer\installed; setup.exe does not
+                // the MSI writes HKLM\Software\JohnnyBravoIASViewer\installed; setup.exe does not
                 foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
                     using (var b = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view))
-                        foreach (var name in new[] { @"Software\stack42IASViewer" })
+                        foreach (var name in new[] { @"Software\JohnnyBravoIASViewer", @"Software\stack42IASViewer" })
                             using (var k = b.OpenSubKey(name))
                                 if (k?.GetValue("installed") != null) return InstallKind.Msi;
             }
@@ -169,7 +169,7 @@ namespace Stack42.IasViewer.App
             string name = AssetFor(r, kind) ?? throw new InvalidOperationException(I18n.T("upd_noasset"));
             if (!r.Assets.TryGetValue("SHA256SUMS.txt", out var sumsUrl)) throw new InvalidOperationException(I18n.T("upd_nosums"));
 
-            string dir = Path.Combine(Path.GetTempPath(), "stack42-IASViewer-update-" + r.Version);
+            string dir = Path.Combine(Path.GetTempPath(), "JohnnyBravo-IASViewer-update-" + r.Version);
             Directory.CreateDirectory(dir);
             string sumsFile = Path.Combine(dir, "SHA256SUMS.txt");
             string file = Path.Combine(dir, name);
@@ -199,7 +199,7 @@ namespace Stack42.IasViewer.App
                     using (var zip = ZipFile.OpenRead(file))
                     {
                         var entry = zip.Entries.FirstOrDefault(e => e.FullName.Count(c => c == '/') == 1 &&
-                                         e.FullName.EndsWith("/stack42-IASViewer.exe", StringComparison.OrdinalIgnoreCase))
+                                         (e.FullName.EndsWith("/JohnnyBravo-IASViewer.exe", StringComparison.OrdinalIgnoreCase) || e.FullName.EndsWith("/stack42-IASViewer.exe", StringComparison.OrdinalIgnoreCase)))
                                     ?? throw new InvalidOperationException(I18n.T("upd_noasset"));
                         string fresh = exe + ".new", old = exe + ".old";
                         entry.ExtractToFile(fresh, true);
@@ -217,11 +217,32 @@ namespace Stack42.IasViewer.App
         static void RunAfterExit(string command)
         {
             int pid = Process.GetCurrentProcess().Id;
-            string script = Path.Combine(Path.GetTempPath(), "s42ias-update-" + pid + ".cmd");
+            string script = Path.Combine(Path.GetTempPath(), "jbias-update-" + pid + ".cmd");
             File.WriteAllText(script,
                 "@echo off\r\n:wait\r\ntasklist /fi \"PID eq " + pid + "\" | find \"" + pid + "\" >nul && (ping -n 2 127.0.0.1 >nul & goto wait)\r\n" +
                 command + "\r\ndel \"%~f0\"\r\n", Encoding.ASCII);
             Process.Start(new ProcessStartInfo("cmd.exe", "/c \"" + script + "\"") { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden });
+        }
+
+        /// <summary>
+        /// 1.0.0 was installed as "stack42 IAS Viewer\stack42-IASViewer.exe". Its updater restarts that path after
+        /// running the new setup, so the setup leaves the new exe there for one start: it hands over to the
+        /// Johnny Bravo install and removes the old folder. Returns true when this process should exit.
+        /// </summary>
+        public static bool HandOffLegacy()
+        {
+            try
+            {
+                string exe = Application(), dir = Path.GetDirectoryName(exe);
+                if (!Path.GetFileName(exe).Equals("stack42-IASViewer.exe", StringComparison.OrdinalIgnoreCase) ||
+                    !Path.GetFileName(dir).Equals("stack42 IAS Viewer", StringComparison.OrdinalIgnoreCase)) return false;
+                string fresh = Path.Combine(Path.GetDirectoryName(dir), "Johnny Bravo IAS Viewer", "JohnnyBravo-IASViewer.exe");
+                if (!File.Exists(fresh)) return false;
+                AppLog.Write("Legacy start from " + exe + "; handing over to " + fresh);
+                RunAfterExit("start \"\" \"" + fresh + "\" & rmdir /s /q \"" + dir + "\"");
+                return true;
+            }
+            catch (Exception ex) { AppLog.Write("Hand-off: " + ex.Message); return false; }
         }
 
         /// <summary>Removes the previous exe left behind by a portable update.</summary>

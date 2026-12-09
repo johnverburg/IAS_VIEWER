@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace Stack42.IasViewer.Core
+namespace JohnnyBravo.IasViewer.Core
 {
     /// <summary>Writes realistic sample logs (DTS XML and ODBC) for --demo and for the tests.</summary>
     public static class Demo
@@ -13,7 +13,7 @@ namespace Stack42.IasViewer.Core
 
         public static string Create(DateTime now, int days = 3)
         {
-            string dir = Path.Combine(Path.GetTempPath(), "stack42-IASViewer-demo");
+            string dir = Path.Combine(Path.GetTempPath(), "JohnnyBravo-IASViewer-demo");
             Directory.CreateDirectory(dir);
             foreach (var f in Directory.GetFiles(dir, "IN*.log")) try { File.Delete(f); } catch { }
             var rnd = new Random(42);
@@ -82,7 +82,7 @@ namespace Stack42.IasViewer.Core
             var sb = new StringBuilder("<Event>");
             sb.Append(X("Timestamp", 4, t.ToString("MM/dd/yyyy HH:mm:ss.fff", Inv)));
             sb.Append(X("Computer-Name", 1, "NPS01")).Append(X("Event-Source", 1, "IAS"));
-            sb.Append(X("User-Name", 1, user)).Append(X("Called-Station-Id", 1, "00-09-0F-AA-00-01:STACK42-WIFI"));
+            sb.Append(X("User-Name", 1, user)).Append(X("Called-Station-Id", 1, "00-09-0F-AA-00-01:BRAVO-WIFI"));
             sb.Append(X("Calling-Station-Id", 1, mac)).Append(X("NAS-IP-Address", 3, apIp)).Append(X("NAS-Identifier", 1, ap));
             sb.Append(X("NAS-Port-Type", 0, ap.StartsWith("FW") ? "5" : "19")).Append(X("Client-IP-Address", 3, apIp));
             sb.Append(X("Client-Vendor", 0, "0")).Append(X("Client-Friendly-Name", 1, ap));
@@ -113,7 +113,7 @@ namespace Stack42.IasViewer.Core
             set("Record-Date", t.ToString("MM/dd/yyyy", Inv)); set("Record-Time", t.ToString("HH:mm:ss", Inv));
             set("Packet-Type", pt.ToString(Inv)); set("User-Name", Q(user));
             set("Fully-Qualified-Distinguished-Name", Q("example.nl/Users/" + user.Split('@')[0]));
-            set("Called-Station-ID", Q("00-09-0F-AA-00-01:STACK42-WIFI")); set("Calling-Station-ID", Q(mac));
+            set("Called-Station-ID", Q("00-09-0F-AA-00-01:BRAVO-WIFI")); set("Calling-Station-ID", Q(mac));
             set("NAS-Identifier", Q(ap)); set("NAS-IP-Address", Q(apIp)); set("Client-Vendor", "0");
             set("Client-IP-Address", Q(apIp)); set("Client-Friendly-Name", Q(ap)); set("NAS-Port-Type", ap.StartsWith("FW") ? "5" : "19");
             set("Authentication-Type", auth.ToString(Inv)); set("Policy-Name", Q(policy)); set("Reason-Code", rc.ToString(Inv));

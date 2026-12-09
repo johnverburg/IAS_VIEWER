@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 
-namespace Stack42.IasViewer.Core
+namespace JohnnyBravo.IasViewer.Core
 {
     public sealed class LoadResult
     {

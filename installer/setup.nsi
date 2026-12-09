@@ -1,21 +1,21 @@
-; stack42 IAS Viewer — installer (Windows Server 2012 … 2025, Windows 8.1 … 11; x64, ARM64, x86)
+; Johnny Bravo IAS Viewer — installer (Windows Server 2012 … 2025, Windows 8.1 … 11; x64, ARM64, x86)
 Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
 !include "LogicLib.nsh"
 
-!define APP      "stack42 IAS Viewer"
-!define EXE      "stack42-IASViewer.exe"
-!define VERSION  "1.0.0"
-!define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\stack42IASViewer"
+!define APP      "Johnny Bravo IAS Viewer"
+!define EXE      "JohnnyBravo-IASViewer.exe"
+!define VERSION  "1.0.1"
+!define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\JohnnyBravoIASViewer"
 
 Name "${APP}"
-OutFile "..\out\stack42-IASViewer-Setup-${VERSION}.exe"
-InstallDir "$PROGRAMFILES\stack42 IAS Viewer"
+OutFile "..\out\JohnnyBravo-IASViewer-Setup-${VERSION}.exe"
+InstallDir "$PROGRAMFILES\Johnny Bravo IAS Viewer"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 BrandingText "${APP} ${VERSION}"
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.0.1.0"
 VIAddVersionKey /LANG=1033 "ProductName" "${APP}"
 VIAddVersionKey /LANG=1033 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=1033 "FileDescription" "${APP} Setup"
@@ -50,7 +50,7 @@ Function .onInit
   !insertmacro MUI_LANGDLL_DISPLAY
   ${If} ${RunningX64}
     SetRegView 64
-    StrCpy $INSTDIR "$PROGRAMFILES64\stack42 IAS Viewer"
+    StrCpy $INSTDIR "$PROGRAMFILES64\Johnny Bravo IAS Viewer"
   ${EndIf}
   ReadRegDWORD $0 HKLM "SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" "Release"
   ${If} $0 < 378389
@@ -69,6 +69,25 @@ FunctionEnd
 Section "$(SecApp)" SEC_APP
   SectionIn RO
   SetShellVarContext all
+  ; 1.0.0 was called "stack42 IAS Viewer": remove its shortcuts and uninstall entry. Its exe is replaced by
+  ; this version for one start, because the 1.0.0 updater restarts that path; it then hands over and removes the folder.
+  ${If} ${FileExists} "$PROGRAMFILES64\stack42 IAS Viewer\stack42-IASViewer.exe"
+    StrCpy $0 "$PROGRAMFILES64\stack42 IAS Viewer"
+  ${ElseIf} ${FileExists} "$PROGRAMFILES\stack42 IAS Viewer\stack42-IASViewer.exe"
+    StrCpy $0 "$PROGRAMFILES\stack42 IAS Viewer"
+  ${Else}
+    StrCpy $0 ""
+  ${EndIf}
+  ${If} $0 != ""
+    Delete "$0\uninstall.exe"
+    Delete "$0\README.md"
+    SetOutPath "$0"
+    File /oname=stack42-IASViewer.exe "..\out\${EXE}"
+    Delete "$SMPROGRAMS\stack42 IAS Viewer\*.lnk"
+    RMDir "$SMPROGRAMS\stack42 IAS Viewer"
+    Delete "$DESKTOP\stack42 IAS Viewer.lnk"
+    DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\stack42IASViewer"
+  ${EndIf}
   SetOutPath "$INSTDIR"
   File "..\out\${EXE}"
   File "..\README.md"

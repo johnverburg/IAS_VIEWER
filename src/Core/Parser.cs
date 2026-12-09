@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Stack42.IasViewer.Core
+namespace JohnnyBravo.IasViewer.Core
 {
     /// <summary>
     /// Reads the three NPS/IAS log formats, line by line, detecting the format per line:

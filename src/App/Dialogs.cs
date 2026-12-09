@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using Stack42.IasViewer.Core;
+using JohnnyBravo.IasViewer.Core;
 
-namespace Stack42.IasViewer.App
+namespace JohnnyBravo.IasViewer.App
 {
     /// <summary>Themed modal dialog with a simple top-to-bottom layout.</summary>
     public class DialogBase : Form

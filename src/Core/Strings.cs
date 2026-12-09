@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Stack42.IasViewer.Core
+namespace JohnnyBravo.IasViewer.Core
 {
     public static partial class I18n
     {
@@ -33,7 +33,7 @@ namespace Stack42.IasViewer.Core
             ["m_f_mac"] = "Filter op dit MAC-adres", ["m_in_records"] = "Toon records van deze gebruiker", ["m_f_clear"] = "Filter wissen",
             ["m_ias_folder"] = "Logmap uit NPS-configuratie", ["m_explorer"] = "Logmap openen in Verkenner",
             ["m_update"] = "Zoeken naar updates", ["m_autoupdate"] = "Automatisch zoeken bij starten", ["m_log"] = "Programmalog openen",
-            ["m_about"] = "Over stack42 IAS Viewer",
+            ["m_about"] = "Over Johnny Bravo IAS Viewer",
             ["about"] = "Versie {0} ({1})\nWindows {2}\n.NET CLR {3}\n\nLeest NPS/IAS-logbestanden in DTS (XML), database- (ODBC) en IAS-formaat.\n\n© 2026 John Verburg",
             ["upd_title"] = "Update", ["upd_pill"] = "Update {0} beschikbaar", ["upd_checking"] = "Zoeken…",
             ["upd_available"] = "Versie {0} is beschikbaar (je hebt {1}).",
@@ -114,7 +114,7 @@ namespace Stack42.IasViewer.Core
             ["m_f_mac"] = "Filter on this MAC address", ["m_in_records"] = "Show records of this user", ["m_f_clear"] = "Clear filter",
             ["m_ias_folder"] = "Log folder from NPS configuration", ["m_explorer"] = "Open log folder in Explorer",
             ["m_update"] = "Check for updates", ["m_autoupdate"] = "Check automatically at start", ["m_log"] = "Open program log",
-            ["m_about"] = "About stack42 IAS Viewer",
+            ["m_about"] = "About Johnny Bravo IAS Viewer",
             ["about"] = "Version {0} ({1})\nWindows {2}\n.NET CLR {3}\n\nReads NPS/IAS log files in DTS (XML), database (ODBC) and IAS format.\n\n© 2026 John Verburg",
             ["upd_title"] = "Update", ["upd_pill"] = "Update {0} available", ["upd_checking"] = "Checking…",
             ["upd_available"] = "Version {0} is available (you have {1}).",
@@ -195,7 +195,7 @@ namespace Stack42.IasViewer.Core
             ["m_f_mac"] = "Nach dieser MAC-Adresse filtern", ["m_in_records"] = "Einträge dieses Benutzers zeigen", ["m_f_clear"] = "Filter löschen",
             ["m_ias_folder"] = "Protokollordner aus NPS-Konfiguration", ["m_explorer"] = "Protokollordner im Explorer öffnen",
             ["m_update"] = "Nach Updates suchen", ["m_autoupdate"] = "Beim Start automatisch suchen", ["m_log"] = "Programmprotokoll öffnen",
-            ["m_about"] = "Über stack42 IAS Viewer",
+            ["m_about"] = "Über Johnny Bravo IAS Viewer",
             ["about"] = "Version {0} ({1})\nWindows {2}\n.NET CLR {3}\n\nLiest NPS/IAS-Protokolle im DTS- (XML), Datenbank- (ODBC) und IAS-Format.\n\n© 2026 John Verburg",
             ["upd_title"] = "Update", ["upd_pill"] = "Update {0} verfügbar", ["upd_checking"] = "Suchen…",
             ["upd_available"] = "Version {0} ist verfügbar (du hast {1}).",

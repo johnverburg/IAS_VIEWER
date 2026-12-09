@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
-using Stack42.IasViewer.Core;
+using JohnnyBravo.IasViewer.Core;
 
-namespace Stack42.IasViewer.App
+namespace JohnnyBravo.IasViewer.App
 {
     public sealed class MainForm : Form
     {
@@ -53,7 +53,7 @@ namespace Stack42.IasViewer.App
         public MainForm(bool demo, Settings s)
         {
             _demo = demo; _set = s;
-            Text = "stack42 IAS Viewer";
+            Text = "Johnny Bravo IAS Viewer";
             Font = Theme.Ui;
             AutoScaleMode = AutoScaleMode.None;
             MinimumSize = new Size(Theme.S(900), Theme.S(560));
@@ -477,7 +477,7 @@ namespace Stack42.IasViewer.App
             Add(_moreMenu, "m_update", () => CheckUpdate(true), !_demo && Updater.Kind() != InstallKind.None);
             Add(_moreMenu, "m_autoupdate", () => { _set.AutoUpdate = !_set.AutoUpdate; _set.Save(); }, Updater.Kind() != InstallKind.None, _set.AutoUpdate);
             Add(_moreMenu, "m_log", () => { try { if (AppLog.File != null && File.Exists(AppLog.File)) Process.Start("notepad.exe", AppLog.File); } catch { } }, AppLog.File != null);
-            Add(_moreMenu, "m_about", () => MessageDialog.Info(this, "stack42 IAS Viewer",
+            Add(_moreMenu, "m_about", () => MessageDialog.Info(this, "Johnny Bravo IAS Viewer",
                 I18n.F("about", Application.ProductVersion, Environment.Is64BitProcess ? "64-bit" : "32-bit", Environment.OSVersion.VersionString, Environment.Version.ToString())));
         }
 
@@ -508,7 +508,7 @@ namespace Stack42.IasViewer.App
 
         void Relabel()
         {
-            _title.Text = "stack42 IAS Viewer";
+            _title.Text = "Johnny Bravo IAS Viewer";
             _mode.Text = I18n.T("mode_demo"); _mode.Dot = Theme.P.Blonde;
             _cFolder.Text = I18n.T("f_folder"); _cMask.Text = I18n.T("f_mask"); _cPeriod.Text = I18n.T("f_period");
             _bFolder.Text = I18n.T("b_folder"); _bLoad.Text = I18n.T("b_load"); _bExport.Text = I18n.T("b_export"); _bMore.Text = I18n.T("b_more");
@@ -624,7 +624,7 @@ namespace Stack42.IasViewer.App
             switch (name)
             {
                 case "update":
-                    var rel = new ReleaseInfo { Version = new Version(1, 0, 1), Tag = "v1.0.1", Notes = "**stack42 IAS Viewer 1.0.1**\n\n- Example change one\n- Example change two" };
+                    var rel = new ReleaseInfo { Version = new Version(1, 0, 1), Tag = "v1.0.1", Notes = "**Johnny Bravo IAS Viewer 1.0.1**\n\n- Example change one\n- Example change two" };
                     return new UpdateDialog(rel, InstallKind.Setup);
                 case "details":
                     var c = _gCon.Rows.OfType<Connect>().FirstOrDefault(x => x.Stopped) ?? _gCon.Rows.OfType<Connect>().FirstOrDefault();

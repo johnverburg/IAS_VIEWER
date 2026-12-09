@@ -1,7 +1,7 @@
-# stack42 IAS Viewer
+# Johnny Bravo IAS Viewer
 
 A small, fast viewer for **NPS / IAS RADIUS accounting logs** (`IN*.log`) on Windows Server.
-Same look and feel as the other stack42 tools (LAN Scanner, Partition Manager): light and dark theme,
+Same look and feel as the other Johnny Bravo tools (LAN Scanner, Partition Manager): light and dark theme,
 Dutch / English / German interface, and an online update button.
 
 ![Connects](docs/screenshot-connects.png)
@@ -44,9 +44,9 @@ Download from [Releases](https://github.com/johnverburg/IAS_VIEWER/releases/late
 
 | File | Use |
 |---|---|
-| `stack42-IASViewer-Setup-x.y.z.exe` | Interactive installer (Start menu, optional desktop shortcut). Silent: `/S` |
-| `stack42-IASViewer-x.y.z-x64.msi` / `-x86.msi` | Per-machine MSI for GPO / Intune / SCCM. Silent: `msiexec /i … /qn` |
-| `stack42-IASViewer-x.y.z-portable.zip` | Run without installing; settings stay next to the exe |
+| `JohnnyBravo-IASViewer-Setup-x.y.z.exe` | Interactive installer (Start menu, optional desktop shortcut). Silent: `/S` |
+| `JohnnyBravo-IASViewer-x.y.z-x64.msi` / `-x86.msi` | Per-machine MSI for GPO / Intune / SCCM. Silent: `msiexec /i … /qn` |
+| `JohnnyBravo-IASViewer-x.y.z-portable.zip` | Run without installing; settings stay next to the exe |
 | `SHA256SUMS.txt` | Checksums (also used by the in-app updater) |
 
 Command line: `--demo` (sample data), `--folder <path>`, `--lang nl|en|de`, `--theme auto|light|dark`.
@@ -57,7 +57,7 @@ Builds on Linux (no Windows needed):
 
 ```bash
 sudo apt install mono-devel dotnet-sdk-8.0 nsis wixl zip   # Roslyn + .NET 4.5 reference assemblies + installers
-./build.sh      # out/stack42-IASViewer.exe
+./build.sh      # out/JohnnyBravo-IASViewer.exe
 ./package.sh    # release/: Setup.exe, MSIs, portable zip, source zip, SHA256SUMS.txt
 ./shot.sh docs/x.png light en 1   # screenshot of the demo under Xvfb + Mono
 ```

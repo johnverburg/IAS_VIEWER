@@ -4,9 +4,9 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
-using Stack42.IasViewer.Core;
+using JohnnyBravo.IasViewer.Core;
 
-namespace Stack42.IasViewer.App
+namespace JohnnyBravo.IasViewer.App
 {
     public sealed class Column
     {
@@ -20,7 +20,7 @@ namespace Stack42.IasViewer.App
     }
 
     /// <summary>
-    /// Owner-drawn virtual table in the style of the other stack42 apps: muted header, soft row lines,
+    /// Owner-drawn virtual table in the style of the other Johnny Bravo apps: muted header, soft row lines,
     /// accent-wash selection. Sorts on header click, columns resize by dragging the header edge.
     /// </summary>
     public sealed class Grid : Control

@@ -3,18 +3,18 @@ using System.Drawing;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
-using Stack42.IasViewer.Core;
+using JohnnyBravo.IasViewer.Core;
 
-[assembly: AssemblyTitle("stack42 IAS Viewer")]
-[assembly: AssemblyProduct("stack42 IAS Viewer")]
+[assembly: AssemblyTitle("Johnny Bravo IAS Viewer")]
+[assembly: AssemblyProduct("Johnny Bravo IAS Viewer")]
 [assembly: AssemblyDescription("NPS / IAS RADIUS log viewer")]
 [assembly: AssemblyCompany("John Verburg")]
 [assembly: AssemblyCopyright("© 2026 John Verburg")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyInformationalVersion("1.0.1")]
 
-namespace Stack42.IasViewer.App
+namespace JohnnyBravo.IasViewer.App
 {
     static class Program
     {
@@ -28,6 +28,7 @@ namespace Stack42.IasViewer.App
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             AppLog.Init();
+            if (windows && Updater.HandOffLegacy()) return 0;
             Updater.CleanupOld();
             var settings = Settings.Load();
             I18n.Set(Arg(args, "--lang") ?? settings.Lang ?? I18n.DefaultLang());

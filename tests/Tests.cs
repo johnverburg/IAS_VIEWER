@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using Stack42.IasViewer.Core;
+using JohnnyBravo.IasViewer.Core;
 
 static class Tests
 {
